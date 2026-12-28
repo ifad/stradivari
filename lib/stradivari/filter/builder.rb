@@ -29,8 +29,8 @@ module Stradivari
         end
 
         def prepare_classes(opts, classes = "")
-          classes << " #{priority(opts)}-priority"
-          classes << " closed" if priority(opts) == :low && !opts[:active_field]
+          classes += " #{priority(opts)}-priority"
+          classes += " closed" if priority(opts) == :low && !opts[:active_field]
           classes
         end
 

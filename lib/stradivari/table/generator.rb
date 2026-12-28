@@ -90,11 +90,8 @@ module Stradivari
           def sortable_icon
             fa_icon =  "-#{opts[:sortable_icon]}" if opts.key?(:sortable_icon)
 
-            klass = "fa fa-sort".tap do |s_class|
-              if sorting_active?
-                s_class << [fa_icon, "-#{current_sorting_direction}"].join
-              end
-            end
+            klass = "fa fa-sort"
+            klass += [fa_icon, "-#{current_sorting_direction}"].join if sorting_active?
 
             haml_tag :i, '', class: klass
           end
@@ -261,10 +258,10 @@ module Stradivari
 
             text = 'Export'
             case format
-            when :csv  then text << ' to CSV'
-            when :xlsx then text << ' to Excel'
+            when :csv  then text += ' to CSV'
+            when :xlsx then text += ' to Excel'
             end
-            text << '...'
+            text += '...'
 
             params = view.params.dup
             params = params.permit! if params.respond_to?(:permit!)

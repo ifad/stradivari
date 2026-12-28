@@ -13,6 +13,8 @@
 * [BUGFIX] Don't `NameError` at boot when ActionMailer isn't loaded (api_only
   apps): the helper-injection hook now guards `ActionController::Base` /
   `ActionMailer::Base` with `defined?`.
+* [BUGFIX] Stop mutating string literals, which Ruby warns about and will
+  freeze, and drop two LESS `:extend` rules that never matched.
 * [CHORE] Drop the `bundler "~> 1.5"` development pin; add `required_ruby_version
   >= 3.0`; add a smoke harness (`test/smoke.rb` + `Dockerfile.ai`) and a CI
   matrix (Ruby 3.4/4.0 × Rails 7.2/8.1) — the gem had no automated tests.

@@ -9,7 +9,7 @@ module Stradivari
 
         if xlsx[-1] == "\n" # HACK FIXME bypass HAML
           xlsx.slice! -1
-          xlsx.concat "\x00".force_encoding('BINARY')*4
+          xlsx.concat "\x00".b*4
         end
 
         send_data xlsx, type: :xlsx,
@@ -21,7 +21,7 @@ module Stradivari
       def _stradivari_xlsx_file_name(filename)
         filename =
           if filename.nil? || filename.strip.length == 0
-            'export'
+            'export'.dup
           else
             filename.dup
           end

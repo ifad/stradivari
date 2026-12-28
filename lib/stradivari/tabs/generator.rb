@@ -45,7 +45,7 @@ module Stradivari
 
         def content(opts = {})
           klass = 'tab-pane'
-          klass << ' active' if active?
+          klass += ' active' if active?
 
           haml_tag :div, class: klass, id: @dom_id do
             renderer = (@content.blank? && !force?) ? opts.fetch(:blank) : @renderer

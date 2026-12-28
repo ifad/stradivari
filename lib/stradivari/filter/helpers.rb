@@ -48,7 +48,7 @@ module Stradivari
       end
 
       def self.prepare_radio_class(active_field, default = '')
-        default << " checked" if active_field
+        default += " checked" if active_field
         default
       end
 
