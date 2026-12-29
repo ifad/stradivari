@@ -19,9 +19,11 @@ module Stradivari
     end
 
     initializer 'stradivari.setup_helpers' do |app|
+      # StradivariHelper is reloadable: it cannot be referenced before to_prepare, and changes at each reload.
       app.config.to_prepare do
-        ActionController::Base.send :helper, StradivariHelper
-        ActionMailer::Base.send     :helper, StradivariHelper
+        %i[action_controller_base action_mailer].each do |base|
+          ActiveSupport.on_load(base) { helper StradivariHelper }
+        end
       end
     end
 
