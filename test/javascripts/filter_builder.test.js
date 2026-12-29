@@ -38,7 +38,6 @@ const searchFields = `
 
 const detachedFields = `
   <input type="text" name="q[code_cont]" value="">
-  <input type="hidden" name="q[tags_in][]" value="">
   <label><input type="checkbox" name="q[tags_in][]" value="red"> Red</label>
   <label><input type="checkbox" name="q[tags_in][]" value="blue"> Blue</label>
   <select name="q[state_eq]">
@@ -137,7 +136,6 @@ describe("filter forms", () => {
           ["q[name_cont]", "pear"],
           ["q[city_cont]", ""],
           ["q[code_cont]", "AB-12"],
-          ["q[tags_in][]", ""],
           ["q[tags_in][]", "red"],
           ["q[state_eq]", "closed"],
         ],
@@ -150,7 +148,7 @@ describe("filter forms", () => {
 
     expect(
       Array.from(copies, (copy) => window.getComputedStyle(copy).display),
-    ).toEqual(["none", "none", "none", "none", "none"]);
+    ).toEqual(["none", "none", "none", "none"]);
   });
 
   it("submits every option selected in a detached multi-select", () => {

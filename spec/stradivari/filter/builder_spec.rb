@@ -52,6 +52,14 @@ RSpec.describe 'Stradivari::Filter::Builder field branches' do
     expect(doc.css('input[type="checkbox"]').size).to eq(Widget::KINDS.size)
   end
 
+  it 'checkbox field renders no filter input besides its checkboxes' do
+    out = view.filter_for(Widget) do
+      checkbox :category_id, collection: [%w[One 1], %w[Two 2]]
+    end
+    inputs = Nokogiri::HTML.fragment(out).css('input[name^="q["]')
+    expect(inputs.pluck('type', 'name')).to eq([['checkbox', 'q[category_id_in][]']] * 2)
+  end
+
   it 'boolean field renders a checkbox by default' do
     out = view.filter_for(Widget) do
       boolean :active
