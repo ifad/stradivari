@@ -50,7 +50,6 @@ module Stradivari
 
           concat content_tag(:div, safe_join([
                                                capture { instance_exec(&Helpers.render_title(name, title, opts)) },
-                                               hidden_field(opts[:namespace], "#{name}[]", value: ''),
                                                content_tag(:div, safe_join(checkboxes), Builder.control_attributes(opts, choice_list_classes))
                                              ]), Builder.field_attributes(opts))
         end

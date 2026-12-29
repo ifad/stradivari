@@ -22,6 +22,7 @@ This release refactors the gem and is **not backward compatible**.
 * [FEATURE] Selection filters accept `multiple: true`, which renders a multi-select and filters with `_in`.
 * [ENHANCEMENT] `details_for` renders `stradivari-details` and keeps the class passed by the caller.
 * [ENHANCEMENT] The gemspec declares `actionpack` and `railties`.
+* [BUGFIX] Checkbox filters no longer render a hidden field with a malformed name (`q[kind_in[]]`), which added a junk, non-blank key to the filter parameters on every submission.
 
 ## 0.7.1
 
