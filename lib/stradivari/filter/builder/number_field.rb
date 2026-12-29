@@ -3,7 +3,8 @@ module Stradivari
     class Builder::NumberField < Builder
       def self.render
         lambda do |attr, opts|
-          value = opts[:value].last
+          param, value = opts[:value]
+          param = attr if opts[:is_scoped]
 
           select_opts = [
             ['Greater Than', "#{attr}_gt"],
@@ -16,13 +17,13 @@ module Stradivari
 
           fields = content_tag(:div, attributes) do
             safe_join([
-                        select(nil, nil, options_for_select(select_opts, selected: opts[:value].first), {}, class: 'stradivari-control'),
-                        text_field(opts[:namespace], opts[:value].first, value: value, class: 'stradivari-control')
+                        (select(nil, nil, options_for_select(select_opts, selected: param), {}, class: 'stradivari-control') unless opts[:is_scoped]),
+                        text_field(opts[:namespace], param, value: value, class: 'stradivari-control')
                       ])
           end
 
           concat content_tag(:div, safe_join([
-                                               capture { instance_exec(&Helpers.render_title("#{attr}_eq", opts[:title] || attr.to_s.humanize, opts)) },
+                                               capture { instance_exec(&Helpers.render_title(opts[:is_scoped] ? attr : "#{attr}_eq", opts[:title] || attr.to_s.humanize, opts)) },
                                                fields
                                              ]), Builder.field_attributes(opts))
         end
@@ -36,13 +37,14 @@ module Stradivari
           ["#{name}_gt", params["#{name}_gt"]]
 
         else
-          ["#{name}_eq", params["#{name}_eq"]]
+          # A scope is submitted under its own name
+          ["#{name}_eq", params[name] || params["#{name}_eq"]]
 
         end
       end
 
       def self.active?(params, name)
-        !![params["#{name}_eq"], params["#{name}_lt"], params["#{name}_gt"]].find(&:present?)
+        value(params, name).last.present?
       end
     end
   end
