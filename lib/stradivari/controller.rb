@@ -61,7 +61,7 @@ module Stradivari
     end
 
     def stradivari_filter_options
-      options = params[Filter::NAMESPACE] || {}
+      options = Filter.search_params(params[Filter::NAMESPACE])
       # params validation is done in Filter::Model.
       options.permit! if options.respond_to?(:permit!)
 

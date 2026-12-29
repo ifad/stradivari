@@ -94,6 +94,16 @@ RSpec.describe Stradivari::Filter::Generator do
     expect(doc.at_css('div.pre').text).to include('PRE')
     expect(doc.at_css('div.post').text).to include('POST')
   end
+
+  ['', 'abc', ['a']].each do |query|
+    it "renders the fields as inactive when q is #{query.inspect}" do
+      out = view_context(params: { q: query }).filter_for(Widget) do
+        search :name_like
+      end
+      doc = Nokogiri::HTML.fragment(out)
+      expect(doc.at_css('.stradivari-filter__section--inactive input[name="q[name_like]"]')).not_to be_nil
+    end
+  end
 end
 
 RSpec.describe Stradivari::Filter::Builder do

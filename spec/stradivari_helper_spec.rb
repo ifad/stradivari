@@ -20,6 +20,11 @@ RSpec.describe StradivariHelper do
       v = view_context(params: {})
       expect(v.search_param(:name)).to be_nil
     end
+
+    it 'returns nil when params[:q] is not a hash' do
+      v = view_context(params: { q: 'abc' })
+      expect(v.search_param(:name)).to be_nil
+    end
   end
 
   describe '#select_tree_check_box' do

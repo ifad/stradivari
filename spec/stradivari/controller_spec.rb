@@ -64,6 +64,14 @@ RSpec.describe WidgetsController, type: :request do
       rows = doc.css('table.stradivari-table tbody tr')
       expect(rows.size).to eq(1)
     end
+
+    ['', 'abc', ['a']].each do |query|
+      it "renders the unfiltered page when q is #{query.inspect}" do
+        get '/widgets', params: { q: query }
+        expect(response).to have_http_status(:ok)
+        expect(html(response.body).css('table.stradivari-table tbody tr').size).to eq(3)
+      end
+    end
   end
 
   describe 'GET /widgets.csv' do
