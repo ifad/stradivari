@@ -1,5 +1,9 @@
 # Changelog
 
+From the release after 0.8.0 onward, the changelog of each version is the
+release notes on GitHub: https://github.com/ifad/stradivari/releases. This
+file keeps the entries up to 0.8.0.
+
 ## 0.8.0
 
 This release refactors the gem and is **not backward compatible**.
