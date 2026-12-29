@@ -39,7 +39,7 @@ module StradivariHelper
   end
 
   def search_param(name)
-    params[Stradivari::Filter::NAMESPACE].try(:[], name).presence
+    Stradivari::Filter.search_params(params[Stradivari::Filter::NAMESPACE])[name].presence
   end
 
   def select_tree_check_box(*args)

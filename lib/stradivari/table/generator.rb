@@ -276,9 +276,8 @@ module Stradivari
             # This is necessary to discern between "array parameter not set"
             # or "array parameter set to empty".
             #
-            params[:q].tap do |query|
-              params[:q] = query.each {|k,v| query[k] = [''] if v.is_a?(Array) && v.empty? }
-            end if params[:q]
+            query = Filter.search_params(params[:q])
+            query.each {|k,v| query[k] = [''] if v.is_a?(Array) && v.empty? }
 
             haml_tag :a, text, href: view.url_for(params.merge(format: format)), class: classes
           end

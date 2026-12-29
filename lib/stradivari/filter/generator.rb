@@ -53,7 +53,7 @@ module Stradivari
           end
 
           def params
-            @parent.params[NAMESPACE] || {}
+            Filter.search_params(@parent.params[NAMESPACE])
           end
       end
 
