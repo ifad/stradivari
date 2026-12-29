@@ -157,4 +157,12 @@ RSpec.describe 'Table::Generator download text' do
     expect(out).to include('data-stradivari-table-download="event"')
     expect(out).not_to include('downloadable_event')
   end
+
+  it 'renders the download link when q is not a hash' do
+    view.controller.params[:q] = 'abc'
+    out = view.table_for(Widget.all, downloadable: :csv) do
+      column :name
+    end
+    expect(out).to include('Export to CSV...')
+  end
 end

@@ -150,8 +150,8 @@ module Stradivari
           params = params.permit! if params.respond_to?(:permit!)
           params = params.to_h
 
-          query_params = params[:q] || params['q']
-          query_params&.each do |key, value|
+          query_params = Filter.search_params(params[:q] || params['q'])
+          query_params.each do |key, value|
             query_params[key] = [''] if value.is_a?(Array) && value.empty?
           end
 
@@ -365,9 +365,8 @@ module Stradivari
           # This is necessary to discern between "array parameter not set"
           # or "array parameter set to empty".
           #
-          params[:q]&.tap do |query|
-            params[:q] = query.each { |k, v| query[k] = [''] if v.is_a?(Array) && v.empty? }
-          end
+          query = Filter.search_params(params[:q])
+          query.each { |k, v| query[k] = [''] if v.is_a?(Array) && v.empty? }
 
           concat content_tag(:a, text,
                              href: view.url_for(params.merge(format: format)),

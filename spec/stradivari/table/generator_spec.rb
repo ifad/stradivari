@@ -52,6 +52,17 @@ RSpec.describe Stradivari::Table::Generator do
     end
   end
 
+  describe 'sort link' do
+    it 'renders when q is not a hash' do
+      create_widgets(1)
+      out = view_context(params: { q: 'abc' }).table_for(Widget.all) do
+        column :name, sortable: true
+      end
+      doc = Nokogiri::HTML.fragment(out)
+      expect(doc.at_css('a.stradivari-table__sort-link')['href']).to include('sort=name')
+    end
+  end
+
   describe 'visibility toggles' do
     before { create_widgets(2) }
 
