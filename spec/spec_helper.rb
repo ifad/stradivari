@@ -23,6 +23,8 @@ require 'combustion'
 Combustion.path = 'spec/internal'
 Combustion.initialize! :active_record, :action_controller, :action_view, :action_mailer do
   config.action_controller.allow_forgery_protection = false
+  # Combustion sets show_exceptions to false, which Rails main rejects
+  config.action_dispatch.show_exceptions = :none
 end
 
 require 'rspec/rails'

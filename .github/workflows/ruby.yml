@@ -50,6 +50,15 @@ jobs:
           - ruby-version: 'head'
             gemfile: rails_edge
             channel: 'experimental'
+          - ruby-version: '4.1'
+            gemfile: rails_8.0
+            channel: 'experimental'
+          - ruby-version: '4.1'
+            gemfile: rails_8.1
+            channel: 'experimental'
+          - ruby-version: '4.1'
+            gemfile: rails_edge
+            channel: 'experimental'
 
         exclude:
           # Rails 7.2 is security-only and was never updated for Ruby 4.0
