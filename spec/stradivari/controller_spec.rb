@@ -65,6 +65,14 @@ RSpec.describe WidgetsController, type: :request do
       expect(rows.size).to eq(1)
     end
 
+    it 'filters by a scope through the parameter its number field submits' do
+      get '/widgets'
+      name = html(response.body).at_css('[data-stradivari-filter-field="number"] input')['name']
+
+      get '/widgets', params: { name => '101' }
+      expect(html(response.body).css('table.stradivari-table tbody tr').size).to eq(1)
+    end
+
     ['', 'abc', ['a']].each do |query|
       it "renders the unfiltered page when q is #{query.inspect}" do
         get '/widgets', params: { q: query }

@@ -21,6 +21,30 @@ RSpec.describe 'Stradivari::Filter::Builder edge branches' do
       expect(Stradivari::Filter::Builder::NumberField.value({ 'price_eq' => '5' }, 'price'))
         .to eq(%w[price_eq 5])
     end
+
+    it 'renders one input named after the scope, without the operator select' do
+      out = view.filter_for(Widget) { number :priced_above }
+      doc = Nokogiri::HTML.fragment(out)
+      field = doc.at_css('[data-stradivari-filter-field="number"]')
+      expect(field.css('input, select').pluck('type', 'name')).to eq([['text', 'q[priced_above]']])
+      expect(doc.at_css('label')['for']).to eq(field.at_css('input')['id'])
+    end
+
+    it 'renders the submitted scope value as active' do
+      v = view_context(params: { q: { priced_above: '102' } })
+      out = v.filter_for(Widget) { number :priced_above }
+      inputs = Nokogiri::HTML.fragment(out).css('.stradivari-filter__section--active input')
+      expect(inputs.pluck('name', 'value')).to eq([['q[priced_above]', '102']])
+    end
+
+    it 'keeps the operator select and the predicate name for a column' do
+      v = view_context(params: { q: { price_gt: '102' } })
+      out = v.filter_for(Widget) { number :price }
+      field = Nokogiri::HTML.fragment(out).at_css('.stradivari-filter__section--active [data-stradivari-filter-field="number"]')
+      expect(field.css('option').pluck('value')).to eq(%w[price_gt price_eq price_lt])
+      expect(field.at_css('option[selected]')['value']).to eq('price_gt')
+      expect(field.css('input').pluck('name', 'value')).to eq([['q[price_gt]', '102']])
+    end
   end
 
   describe 'CheckboxField multi_line' do
