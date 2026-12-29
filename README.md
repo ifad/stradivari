@@ -389,9 +389,13 @@ The user-provided search query is available in your controller through the
 Stradivari provides a set of filter builders that you can (should) use to
 create your filter forms.
 
-TODO: Stradivari is based on a (as of 04/2015) legacy version of Ransack,
-extending it to add functions that are now available upstream - so this
-should be fixed.
+`stradivari_scope` and Ransack's `ransackable_scopes` can live on the same
+model, but they are not interchangeable: Ransack turns values such as `"1"` or
+`"false"` into booleans and splats arrays, while `stradivari_scope` passes the
+submitted value unchanged (a boolean for `type: :boolean`). Use
+`stradivari_scope` for what the filter form submits: its `search`, `selection`,
+`boolean` and `checkbox` fields leave the name without a Ransack predicate only
+for those scopes.
 
 #### Model
 
