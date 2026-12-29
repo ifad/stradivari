@@ -1,3 +1,3 @@
 module Stradivari
-  VERSION = '0.8.0'.freeze
+  VERSION = '0.10.0'.freeze
 end
