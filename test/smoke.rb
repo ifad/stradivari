@@ -92,6 +92,14 @@ check "tabs_for renders" do
   raise "empty tabs" if html.strip.empty?
 end
 
+# 6. filter_for with a checkbox field. The view has no request to read params from.
+check "filter_for names checkbox inputs as array parameters" do
+  view.define_singleton_method(:params) { {} }
+  html = view.filter_for(Widget) { checkbox :name, collection: %w[Alpha Beta] }.to_s
+  names = html.scan(/name="(q[^"]*)"/).flatten
+  raise "unexpected names: #{names.inspect}" unless names == ['q[name_in][]'] * 2
+end
+
 if $failed
   puts "\nSMOKE FAILED"
   exit 1
