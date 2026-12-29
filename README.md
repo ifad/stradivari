@@ -320,13 +320,18 @@ Given this data model:
       t.timestamps
     end
 
-By default, with no changes to the model, you can already search on all model
-fields using Ransack features. Supposing you also have a specific scope you
-want to search on, you can define it in your model:
+Since Ransack 4, a search on a model field raises an error until the model
+lists its searchable fields in `ransackable_attributes`. Supposing you also
+have a specific scope you want to search on, you can define it in your model
+with `stradivari_scope`; it does not need to be in that list:
 
     # app/models/post.rb
     class Post < ActiveRecord::Base
       belongs_to :author
+
+      def self.ransackable_attributes(_auth_object = nil)
+        %w[id author_id title body created_at]
+      end
 
       stradivari_scope :by_author_name do |user_provided_input|
         joins(:author).where("authors.name LIKE ?", user_provided_input)
