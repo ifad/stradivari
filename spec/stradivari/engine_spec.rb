@@ -21,6 +21,16 @@ RSpec.describe Stradivari::Railtie do
       expect(ActionController::Base.helpers).to respond_to(:filter_for)
     end
 
+    it 'includes StradivariHelper into mailers without requiring Action Mailer' do
+      mailer = ActionMailer::Base
+      # A temporary scope: rspec-rails looks the constant up before the example's own mocks are reset
+      RSpec::Mocks.with_temporary_scope do
+        hide_const('ActionMailer')
+        expect { Rails.application.reloader.prepare! }.not_to raise_error
+      end
+      expect(mailer._helpers.instance_methods).to include(:table_for)
+    end
+
     it 'registers the xlsx mime type' do
       expect(Mime::Type.lookup_by_extension(:xlsx)).not_to be_nil
       expect(Mime[:xlsx].to_s).to eq('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
