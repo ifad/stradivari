@@ -23,13 +23,10 @@ RSpec.describe Stradivari::Railtie do
 
     it 'includes StradivariHelper into mailers without requiring Action Mailer' do
       mailer = ActionMailer::Base
-      # Not hide_const: it restores the constant after rspec-rails has already looked for it
-      action_mailer = Object.send(:remove_const, :ActionMailer)
-
-      begin
+      # A temporary scope: rspec-rails looks the constant up before the example's own mocks are reset
+      RSpec::Mocks.with_temporary_scope do
+        hide_const('ActionMailer')
         expect { Rails.application.reloader.prepare! }.not_to raise_error
-      ensure
-        Object.const_set(:ActionMailer, action_mailer)
       end
       expect(mailer._helpers.instance_methods).to include(:table_for)
     end
