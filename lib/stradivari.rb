@@ -1,6 +1,9 @@
 require 'stradivari/version'
 require 'stradivari/engine'
 
+# Ransack registers an Active Record load hook, which runs twice if it is added while those hooks are running.
+require 'ransack' if defined?(ActiveRecord)
+
 module Stradivari
   autoload :Error,                'stradivari/error'
 

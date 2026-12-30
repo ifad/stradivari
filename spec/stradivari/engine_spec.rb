@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
+require 'open3'
 
 RSpec.describe Stradivari::Railtie do
   it 'is a Rails engine' do
@@ -10,6 +11,21 @@ RSpec.describe Stradivari::Railtie do
   describe 'initializers' do
     it 'mixes Filter::Model::ActiveRecord into ActiveRecord::Base' do
       expect(ActiveRecord::Base.singleton_class.ancestors).to include(Stradivari::Filter::Model::ActiveRecord::ClassMethods)
+    end
+
+    # Runs in a new process because this one has already run the Active Record load hooks.
+    it 'does not make Ransack redefine its constants' do
+      script = <<~RUBY
+        require 'rails'
+        require 'active_record'
+        require 'stradivari'
+        Stradivari::Railtie.instance.initializers.find { |i| i.name == 'stradivari.active_record' }.run
+        ActiveRecord::Base
+      RUBY
+      output, status = Open3.capture2e(RbConfig.ruby, '-e', script)
+
+      expect(status).to be_success, output
+      expect(output).not_to include('already initialized constant')
     end
 
     it 'mixes Table::Model::ActiveRecord into ActiveRecord::Base' do
