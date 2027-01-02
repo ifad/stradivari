@@ -21,6 +21,9 @@ module Stradivari
     def haml_concat(text = "")
       return super if defined?(super)
       output_buffer << (text.nil? ? "" : text.to_s)
+      # Haml 5 ended every line with a newline: without it adjacent inline
+      # elements, such as a tab label and its badge, render stuck together.
+      output_buffer << "\n"
       nil
     end
 
@@ -29,8 +32,9 @@ module Stradivari
       attributes = args.last.is_a?(Hash) ? args.pop : {}
       text       = args.first
 
-      content = block_given? ? capture(&block) : text
+      content = block_given? ? safe_join(["\n", capture(&block)]) : text
       output_buffer << content_tag(name.to_s, content, attributes)
+      output_buffer << "\n"
       nil
     end
 

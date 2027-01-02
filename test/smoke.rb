@@ -73,6 +73,16 @@ check "haml_tag builds a tag (Haml-6 shim, or native haml_tag on Haml 5)" do
   raise "bad tag: #{html.inspect}" unless html.include?('<span class="badge">hi</span>')
 end
 
+check "haml_tag and haml_concat keep Haml 5's newlines between elements" do
+  html = view.capture do
+    view.haml_tag(:a) do
+      view.haml_concat('Open')
+      view.haml_tag(:span, 3)
+    end
+  end
+  raise "unexpected markup: #{html.inspect}" unless html == "<a>\nOpen\n<span>3</span>\n</a>\n"
+end
+
 # 4. table_for end-to-end (uses haml_tag throughout the generator)
 check "table_for renders an HTML table" do
   html = view.table_for(Widget.all) do
