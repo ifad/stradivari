@@ -25,6 +25,16 @@ RSpec.describe Stradivari::Tabs::Generator do
       expect(out).not_to include('tab-pane')
     end
 
+    it 'separates the tab label from its counter' do
+      out = view_context.tabs_for([1, 2, 3], counters: true) do |scope|
+        tab 'First', 'first', scope do |_|
+          concat 'x'
+        end
+      end
+
+      expect(Nokogiri::HTML.fragment(out).at_css('ul li a').text).to eq('First 3')
+    end
+
     it 'renders the pills flavor when requested' do
       view = view_context
       out = view.tabs_for([1], flavor: :pills) do |scope|

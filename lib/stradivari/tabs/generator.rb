@@ -75,6 +75,8 @@ module Stradivari
           return unless counter
 
           count = @content.respond_to?(:count) ? @content.count : counter
+          # keeps label and count two words, for screen readers too
+          concat ' '
           concat content_tag(:span, count, class: 'stradivari-tabs__badge')
         end
       end
